@@ -8,7 +8,7 @@
         // Replace with the real number before publishing.
         // Format: 91 followed by the 10-digit mobile number.
 
-        const whatsappNumber = "91XXXXXXXXXX";
+        const whatsappNumber = "917763032801";
 
 
         // 2. WHATSAPP PRODUCT ENQUIRIES

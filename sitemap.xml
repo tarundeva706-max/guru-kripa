@@ -4,6 +4,12 @@
 
     <url>
         <loc>https://guru-kripa-347.pages.dev/</loc>
+        <xhtml:link rel="alternate" hreflang="en"
+            href="https://guru-kripa-347.pages.dev/en/" />
+        <xhtml:link rel="alternate" hreflang="hi"
+            href="https://guru-kripa-347.pages.dev/hi/" />
+        <xhtml:link rel="alternate" hreflang="x-default"
+            href="https://guru-kripa-347.pages.dev/" />
     </url>
 
     <url>

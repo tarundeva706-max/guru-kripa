@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guru-kripa-347.pages.dev/sitemap.xml

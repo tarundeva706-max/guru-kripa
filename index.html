@@ -91,9 +91,13 @@
             </div>
 
             <div class="hero-image">
-                <img src="images/mustard-oil.jpg"
+                <img src="images/original-photos/mustard-oil.webp"
                      alt="Guru Kripa mustard oil"
-                     fetchpriority="high">
+                     fetchpriority="high"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Enlarge Guru Kripa mustard oil image"
+                >
             </div>
 
         </section>
@@ -220,7 +224,8 @@
 
 
     <article class="product-card">
-        <img src="images/mustard-oil-500ml.webp"
+        
+        <img src="images/original-photos/mustard-oil-500ml.webp"
              alt="Guru Kripa 500 ml mustard oil bottle"
              loading="lazy">
 
@@ -238,7 +243,7 @@
     </article>
 
     <article class="product-card">
-        <img src="images/mustard-oil-1l.webp"
+        <img src="images/original-photos/mustard-oil-1l.webp"
              alt="Guru Kripa 1 litre mustard oil bottle"
              loading="lazy">
 
@@ -281,8 +286,8 @@
              loading="lazy">
 
         <div class="product-info">
+            <h3>15 Litre Mustard Oil Pack</h3>
             <p class="price" id="price-15litre">₹2950</p>
-            <p class="price">₹2950</p>
             <p>A bulk option for larger requirements.</p>
 
             <a href="#contact"
@@ -465,12 +470,12 @@
 
                 <p>
                     <strong>Phone:</strong>
-                    +91 7763032801
+                    +91 77630 32801
                 </p>
 
                 <p>
                     <strong>Location:</strong>
-                    Jiwachhpur ,Madanpur, Madhepura, Bihar, India
+                    Ayodhya MIthila Vikas Sansthan, Jiwachhpur, Madanpur, Madhepura, Bihar - 852113, India
                 </p>
 
             </div>
@@ -509,11 +514,11 @@
                 </p>
 
                 <p class="footer-tagline">
-                    From Our Mill to Your Meal.<br>""
+                    From Our Mill to Your Meal.<br>
                     From Our Family to Your Family.
                 </p>
 
-                <a href="tel:+917763032801"
+                <a href="tel:+91 77630 32801"
                    class="footer-call">
                     Call Us
                 </a>
@@ -558,6 +563,16 @@
         </div>  
 
     </footer>
+
+    <!-- PRODUCT IMAGE LIGHTBOX -->
+    <div class="image-lightbox" id="image-lightbox">
+
+        <button class="lightbox-close" id="lightbox-close"
+            aria-label="Close image">&times;</button>
+
+        <img src="" alt="Expanded product image" id="lightbox-image">
+
+    </div>
 
     <script src="products.js" defer></script>
     <script src="script.js" defer></script>

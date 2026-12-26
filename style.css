@@ -361,25 +361,22 @@ html {
 
         .product-card img {
             width: 100%;
-            height: 210px;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: 1216 / 829;
+            object-fit: contain;
+            display: block;
             padding: 0;
             background: #f8EED9;
-     }
+        }
+
 
         .product-card img.zoom-crop {
-    transform: scale(1.1); /* zooms in 10% to hide the black border */
-    object-position: top;
-    transform-origin: center top;
-    clip-path: inset(0 0 12px 0);
-}
-
-        .product-image-placeholder {
-            height: 210px;
-            display: grid;
-            place-items: center;
-            font-size: 55px;
+            transform: scale(1.1); /* zooms in 10% to hide the black border */
+            object-position: top;
+            transform-origin: center top;
+            clip-path: inset(0 0 12px 0);
         }
+
 
         .product-info {
             display: flex;
@@ -756,3 +753,60 @@ html {
             margin-left: auto;
             margin-right: auto;
             }
+
+
+        /* PRODUCT IMAGE LIGHTBOX */
+
+        .image-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .image-lightbox img {
+            max-width: 98%;
+            max-height: 98vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10000;
+        }
+
+        .lightbox-close:hover {
+            color: #D6A43B;
+        }
+
+        .hero-image img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .hero-image img:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(73, 49, 31, 0.20);
+        }
+
+        .hero-image img:focus-visible,
+        .product-card img:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }

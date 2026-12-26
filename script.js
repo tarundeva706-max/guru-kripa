@@ -4,10 +4,6 @@
            =================================== */
 
 
-        // 1. BUSINESS WHATSAPP NUMBER
-        // Replace with the real number before publishing.
-        // Format: 91 followed by the 10-digit mobile number.
-
         const whatsappNumber = "917763032801";
 
 
@@ -25,26 +21,16 @@
                 const productName =
                     link.dataset.product || "General enquiry";
 
-                // Validate the business number.
-
-                if (!/^\d{10,15}$/.test(whatsappNumber)) {
-
-                    alert(
-                        "Please add the correct Guru Kripa WhatsApp number first."
-                    );
-
-                    return;
-                }
 
                 // Prepare the message.
 
                 const message = `Hello! I am interested in Guru Kripa mustard oil.
 
-Product: ${productName}
+                        Product: ${productName}
 
-Please share more details about availability and ordering.
+                        Please share more details about availability and ordering.
 
-Thank you!`;
+                        Thank you!`;
 
                 // Encode the message for the URL.
 
@@ -175,3 +161,66 @@ if (loosePriceElement) {
         
 
 }
+
+
+
+// 6. PRODUCT IMAGE LIGHTBOX
+
+const productImages = document.querySelectorAll(
+    ".product-card img, .hero-image img"
+);
+
+const lightbox = document.querySelector("#image-lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+
+productImages.forEach(function (image) {
+
+    image.addEventListener("click", function () {
+
+        lightboxImage.src = image.src;
+        lightbox.style.display = "flex";
+
+    });
+
+    image.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        lightboxImage.src = image.src;
+        lightbox.style.display = "flex";
+
+    }
+
+});
+
+});
+
+// Close lightbox when clicking outside the image.
+
+lightbox.addEventListener("click", function () {
+    lightbox.style.display = "none";
+});
+
+// Prevent closing when clicking the image itself.
+
+lightboxImage.addEventListener("click", function (event) {
+    event.stopPropagation();
+});
+
+// Close lightbox using Escape key.
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        lightbox.style.display = "none";
+    }
+
+});
+
+const closeButton = document.querySelector("#lightbox-close");
+
+closeButton.addEventListener("click", function () {
+    lightbox.style.display = "none";
+});

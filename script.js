@@ -4,6 +4,19 @@
            =================================== */
 
 
+        // Remember manually selected language
+        const languageLinks = document.querySelectorAll("[data-language]");
+
+        languageLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                try {
+                    localStorage.setItem("guruKripaLanguage", link.dataset.language);
+                } catch (error) {
+                    console.warn("Could not save language preference.");
+                }
+            });
+        });
+
         const whatsappNumber = "917763032801";
 
 
@@ -24,13 +37,28 @@
 
                 // Prepare the message.
 
-                const message = `Hello! I am interested in Guru Kripa mustard oil.
+               const currentLanguage = document.documentElement.lang;
 
-                    Product: ${productName}
+                let message;
 
-                    Please share more details about availability and ordering.
+                if (currentLanguage === "hi") {
+                    message = `नमस्ते! मुझे गुरु कृपा सरसों के तेल में रुचि है।
 
-                    Thank you!`;
+                उत्पाद: ${productName}
+
+                कृपया इसकी उपलब्धता और ऑर्डर करने के बारे में अधिक जानकारी दें।
+
+                धन्यवाद!`;
+                } else {
+                    message = `Hello! I am interested in Guru Kripa mustard oil.
+
+                Product: ${productName}
+
+                Please share more details about availability and ordering.
+
+                Thank you!`;
+                }
+
 
                 // Encode the message for the URL.
 
@@ -166,61 +194,137 @@ if (loosePriceElement) {
 
 // 6. PRODUCT IMAGE LIGHTBOX
 
+// IMAGE LIGHTBOX WITH ZOOM
+
 const productImages = document.querySelectorAll(
-    ".product-card img, .hero-image img"
+    ".product-card img, .hero-image img, .brand-logo"
 );
 
 const lightbox = document.querySelector("#image-lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 
+const closeButton = document.querySelector("#lightbox-close");
+const zoomIn = document.querySelector("#zoom-in");
+const zoomOut = document.querySelector("#zoom-out");
+const zoomReset = document.querySelector("#zoom-reset");
+
+let scale = 1;
+let positionX = 0;
+let positionY = 0;
+
+function updateImage() {
+    lightboxImage.style.transform =
+        `translate(${positionX}px, ${positionY}px) scale(${scale})`;
+
+    zoomReset.textContent = `${Math.round(scale * 100)}%`;
+}
+
+function resetZoom() {
+    scale = 1;
+    positionX = 0;
+    positionY = 0;
+    updateImage();
+}
+
+function openLightbox(image) {
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+    resetZoom();
+    lightbox.style.display = "flex";
+}
+
+function closeLightbox() {
+    lightbox.style.display = "none";
+    resetZoom();
+}
+
 productImages.forEach(function (image) {
-
-    image.addEventListener("click", function () {
-
-        lightboxImage.src = image.src;
-        lightbox.style.display = "flex";
-
-    });
+   image.addEventListener("click", function (event) {
+    event.preventDefault();
+    openLightbox(image);
+});
 
     image.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(image);
+        }
+    });
+});
 
-    if (event.key === "Enter" || event.key === " ") {
+// Zoom controls
 
-        event.preventDefault();
+zoomIn.addEventListener("click", function () {
+    scale = Math.min(scale + 0.25, 4);
+    updateImage();
+});
 
-        lightboxImage.src = image.src;
-        lightbox.style.display = "flex";
+zoomOut.addEventListener("click", function () {
+    scale = Math.max(scale - 0.25, 0.5);
+    updateImage();
+});
 
+zoomReset.addEventListener("click", resetZoom);
+
+// Mouse wheel zoom
+
+lightbox.addEventListener("wheel", function (event) {
+    event.preventDefault();
+
+    scale = event.deltaY < 0
+        ? Math.min(scale + 0.15, 4)
+        : Math.max(scale - 0.15, 0.5);
+
+    updateImage();
+}, { passive: false });
+
+// Drag enlarged image
+
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+
+lightboxImage.addEventListener("pointerdown", function (event) {
+    if (scale <= 1) return;
+
+    isDragging = true;
+    startX = event.clientX - positionX;
+    startY = event.clientY - positionY;
+
+    lightboxImage.setPointerCapture(event.pointerId);
+});
+
+lightboxImage.addEventListener("pointermove", function (event) {
+    if (!isDragging) return;
+
+    positionX = event.clientX - startX;
+    positionY = event.clientY - startY;
+
+    updateImage();
+});
+
+lightboxImage.addEventListener("pointerup", function () {
+    isDragging = false;
+});
+
+lightboxImage.addEventListener("pointercancel", function () {
+    isDragging = false;
+});
+
+// Closing
+
+closeButton.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) {
+        closeLightbox();
     }
-
 });
-
-});
-
-// Close lightbox when clicking outside the image.
-
-lightbox.addEventListener("click", function () {
-    lightbox.style.display = "none";
-});
-
-// Prevent closing when clicking the image itself.
-
-lightboxImage.addEventListener("click", function (event) {
-    event.stopPropagation();
-});
-
-// Close lightbox using Escape key.
 
 document.addEventListener("keydown", function (event) {
-
     if (event.key === "Escape") {
-        lightbox.style.display = "none";
+        closeLightbox();
     }
-
 });
 
-const closeButton = document.querySelector("#lightbox-close");
-
-closeButton.addEventListener("click", function () {
-    lightbox.style.display = "none";
-});

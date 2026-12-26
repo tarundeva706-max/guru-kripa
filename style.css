@@ -757,24 +757,64 @@ html {
 
         /* PRODUCT IMAGE LIGHTBOX */
 
+        
+
         .image-lightbox {
             display: none;
             position: fixed;
             z-index: 9999;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.92);
+
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 10px;
+
+            padding: 75px 15px 90px;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .image-lightbox img {
-            max-width: 98%;
-            max-height: 98vh;
+            max-width: 95%;
+            max-height: 100%;
             width: auto;
             height: auto;
             object-fit: contain;
             border-radius: 8px;
+        }
+
+        .lightbox-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10002;
+            white-space: nowrap;
+        }
+
+        .lightbox-controls button {
+            min-width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.95);
+            color: #49311F;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .lightbox-controls button:hover {
+            background: #F3E5C8;
+        }
+
+        #zoom-reset {
+            min-width: 65px;
+            font-size: 14px;
         }
 
 
@@ -809,4 +849,29 @@ html {
         .product-card img:focus-visible {
             outline: 3px solid var(--gold);
             outline-offset: 4px;
+        }
+
+
+        /* IMAGE LIGHTBOX ZOOM CONTROLS */
+
+        
+
+        
+
+       
+        
+
+        #lightbox-image {
+            transform-origin: center center;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #lightbox-image:active {
+            cursor: grabbing;
+        }
+
+        .brand-logo {
+            cursor: zoom-in;
         }

@@ -26,11 +26,11 @@
 
                 const message = `Hello! I am interested in Guru Kripa mustard oil.
 
-                        Product: ${productName}
+                    Product: ${productName}
 
-                        Please share more details about availability and ordering.
+                    Please share more details about availability and ordering.
 
-                        Thank you!`;
+                    Thank you!`;
 
                 // Encode the message for the URL.
 

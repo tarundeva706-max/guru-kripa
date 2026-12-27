@@ -17,20 +17,20 @@ window.GURU_KRIPA_PRODUCTS = {
             id: "5litre",
             name: "Mustard Oil",
             size: "5 Litre",
-            price: 1000
+            price: 1200
         },
         {
             id: "15litre",
             name: "Mustard Oil",
             size: "15 Litre",
-            price: 2950
+            price: 3500
         }
     ],
 
     loose: {
         id: "loose",
         name: "Loose Mustard Oil",
-        price: 200,
+        price: 230,
         unit: "litre"
     }
 };

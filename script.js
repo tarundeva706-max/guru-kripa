@@ -35,29 +35,34 @@
                     link.dataset.product || "General enquiry";
 
 
-                // Prepare the message.
+               
+// Prepare the WhatsApp enquiry message.
+const currentLanguage = document.documentElement.lang;
 
-               const currentLanguage = document.documentElement.lang;
+let message;
 
-                let message;
+if (currentLanguage === "hi") {
+    message = `नमस्ते!
 
-                if (currentLanguage === "hi") {
-                    message = `नमस्ते! मुझे गुरु कृपा सरसों के तेल में रुचि है।
+मुझे गुरु कृपा मिल में तैयार सरसों के तेल में रुचि है।
 
-                उत्पाद: ${productName}
+उत्पाद: ${productName}
 
-                कृपया इसकी उपलब्धता और ऑर्डर करने के बारे में अधिक जानकारी दें।
+कृपया इसकी उपलब्धता, वर्तमान कीमत और ऑर्डर करने की प्रक्रिया के बारे में जानकारी दें।
 
-                धन्यवाद!`;
-                } else {
-                    message = `Hello! I am interested in Guru Kripa mustard oil.
+धन्यवाद!`;
+} else {
+    message = `Hello!
 
-                Product: ${productName}
+I am interested in Guru Kripa Mill-Pressed Mustard Oil.
 
-                Please share more details about availability and ordering.
+Product: ${productName}
 
-                Thank you!`;
-                }
+Could you please share its availability, current price and ordering details?
+
+Thank you!`;
+}
+
 
 
                 // Encode the message for the URL.

@@ -4,15 +4,34 @@
            =================================== */
 
 
-        // Remember manually selected language
+                
+        // Remember manually selected language and preserve current section.
         const languageLinks = document.querySelectorAll("[data-language]");
 
         languageLinks.forEach(function (link) {
             link.addEventListener("click", function () {
+
+                // Save the visitor's language preference.
                 try {
                     localStorage.setItem("guruKripaLanguage", link.dataset.language);
                 } catch (error) {
                     console.warn("Could not save language preference.");
+                }
+
+                // Find the currently active navigation section.
+                const activeNavigationLink =
+                    document.querySelector(".nav a.active");
+
+                if (activeNavigationLink) {
+                    const currentSection =
+                        activeNavigationLink.getAttribute("href");
+
+                    // Add the same section to the destination URL.
+                    if (currentSection && currentSection.startsWith("#")) {
+                        const destination = new URL(link.href);
+                        destination.hash = currentSection;
+                        link.href = destination.href;
+                    }
                 }
             });
         });

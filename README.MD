@@ -19,7 +19,7 @@ guru-kripa/
 │   ├── loose-mustard-oil.webp
 │   ├── mustard-oil-5l.webp
 │   └── mustard-oil-15l.webp
-├── _headers.txt                     # HTTP caching / security headers (host-dependent)
+├── _headers                     # HTTP caching / security headers (host-dependent)
 ├── BingSiteAuth.xml                 # Bing Webmaster verification file
 ├── google8cfcb33b1793080a.html      # Google Search Console verification file
 ├── index.html                       # Root entry / language redirect or landing page

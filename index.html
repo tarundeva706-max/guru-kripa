@@ -1,52 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Guru Kripa | Mill-Pressed Mustard Oil</title>
+    <meta name="description" content="Guru Kripa offers pure, traditional mill-pressed mustard oil. Choose English or Hindi to continue.">
 
     <script>
         (function () {
-
-            // 1. Check previously selected language
             let savedLanguage = null;
-
             try {
                 savedLanguage = localStorage.getItem("guruKripaLanguage");
-            } catch (error) {
-                // Storage may be unavailable
-            }
+            } catch (error) {}
 
-            // Accept only supported languages
             if (savedLanguage !== "hi" && savedLanguage !== "en") {
                 savedLanguage = null;
             }
 
-            // 2. Detect browser language
             const browserLanguage =
                 (navigator.languages && navigator.languages[0]) ||
                 navigator.language ||
                 "";
 
-            // 3. Choose language
             const language = savedLanguage ||
                 (browserLanguage.toLowerCase().startsWith("hi") ? "hi" : "en");
 
-            // 4. Redirect to the selected page
             window.location.replace(
                 language === "hi" ? "/hi/" : "/en/"
             );
-
         })();
     </script>
-
 </head>
 
 <body>
-    <p>Redirecting to Guru Kripa...</p>
+    <h1>Guru Kripa — Mill-Pressed Mustard Oil</h1>
+    <p>Redirecting to your language...</p>
+    <p>
+        <a href="/en/">Continue in English</a> |
+        <a href="/hi/">हिंदी में जारी रखें</a>
+    </p>
 </body>
-
 </html>

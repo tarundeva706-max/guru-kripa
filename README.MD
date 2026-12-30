@@ -7,15 +7,15 @@ Static multilingual storefront website for **Guru Kripa** mustard oil products, 
 ```text
 guru-kripa/
 ├── en/
-│   └── index.html              # English storefront view
+│   └── index.html                   # English storefront view
 ├── hi/
-│   └── index.html              # Hindi storefront view
+│   └── index.html                   # Hindi storefront view
 ├── images/
 │   ├── original-photos/
 │   │   ├── mustard-oil-1l.webp
 │   │   ├── mustard-oil-500ml.webp
 │   │   └── mustard-oil.webp
-│   ├── logo.webp               # Brand logo
+│   ├── logo.webp                    # Brand logo
 │   ├── loose-mustard-oil.webp
 │   ├── mustard-oil-5l.webp
 │   └── mustard-oil-15l.webp
